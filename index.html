@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b39">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e9c581' d='M16 1L30 16 16 31 2 16z'/%3E%3C/svg%3E">
+  <title>Riftlands — Anime Multiverse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="world" aria-label="Riftlands 3D world"></canvas>
+  <div id="sceneFade" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="brand" class="brand"><span class="brandmark">✧</span><span>RIFTLANDS<small>ANIME MULTIVERSE</small></span></div>
+  <div id="build" class="build"><i></i> AURELWARD · 0.3</div>
+  <main id="menu" class="screen menu">
+    <div class="menu-content">
+      <div class="kicker"><span></span> MULTIVERSE BATTLE ROYALE</div>
+      <h1>Riftlands</h1>
+      <div class="subtitle">The Aurelward Chronicle</div>
+      <p>Enter the walled city of Aurelward as HENZO. Follow the avenue to the palace and face the guardian of the gate.</p>
+      <nav class="menu-nav" aria-label="Main menu">
+        <button class="primary" data-action="play"><span>▶</span> Play <b>→</b></button>
+        <button data-action="codex"><span>◇</span> Character archive <b>↗</b></button>
+        <button data-action="pets"><span>✧</span> Companion <b>↗</b></button>
+        <button data-action="settings"><span>⚙</span> Settings <b>↗</b></button>
+      </nav>
+    </div>
+    <div class="scene-caption"><span class="kicker">REGION 01</span><strong>Verdant Reach</strong><small>Riverlands · Aether wilds</small></div>
+  </main>
+  <section id="lobby" class="screen lobby" hidden>
+    <div class="lobby-card glass">
+      <div class="kicker">MATCH PREPARATION</div><h2>Frontier lobby</h2>
+      <p>Choose an expedition and prepare for the city.</p>
+      <label for="modeSelect">Expedition</label><select id="modeSelect"><option value="adventure">Aurelward adventure</option><option value="trial">Solo field trial</option></select>
+      <label for="heroSelect">Champion</label><select id="heroSelect"></select>
+      <div id="heroDetails" class="hero-details"></div>
+      <div class="row"><button data-action="spin">◇ Random spin</button><button data-action="codex">Archive</button></div>
+      <button class="primary full" data-action="start">Enter the Reach <b>→</b></button>
+      <button class="quiet full" data-action="menu">← Main menu</button>
+    </div>
+    <div class="scene-caption showcase-caption"><span class="kicker">SELECTED CHAMPION</span><strong id="previewName"></strong><small id="previewStyle"></small></div>
+  </section>
+  <section id="story" class="story" hidden>
+    <div class="story-panel glass"><div class="kicker" id="storyChapter"></div>
+      <h2 id="storyTitle"></h2><p id="storyLine"></p>
+      <div class="row"><button class="quiet" data-action="skipStory">Skip introduction</button>
+      <button class="primary" data-action="nextStory">Continue →</button></div>
+    </div>
+  </section>
+  <section id="hud" hidden>
+    <div class="match-top glass"><span class="kicker">VERDANT REACH</span><strong id="remaining"></strong><small id="timer"></small></div>
+    <div class="map-wrap glass"><canvas id="map" width="160" height="160"></canvas><small>LOCAL MAP</small></div>
+    <div class="reticle">◇</div>
+    <div class="vitals glass">
+      <div class="kicker" id="styleName"></div><strong id="heroName"></strong>
+      <div class="meter"><i id="hpFill"></i></div><small id="hpText"></small>
+      <div class="meter energy"><i id="energyFill"></i></div><small id="energyText"></small>
+    </div>
+    <div id="skills" class="skills glass"></div>
+    <div id="bountyBadge" class="bounty-badge glass" hidden></div>
+    <div id="perf" class="perf glass" hidden></div>
+    <button id="lockCamera" class="camera-lock" data-action="lockCamera" title="Optional mouse capture. Press Escape to release.">Lock mouse</button>
+    <div id="hotbar" class="hotbar glass" hidden></div>
+    <div id="hint" class="hint"></div>
+    <div id="toast" role="status"></div>
+    <div class="controls">WASD move · Shift run · Space jump · Ctrl dodge · F / RMB guard · J attack · Q special · R form · T ultimate · E interact · I inventory · Esc pause</div>
+  </section>
+  <section id="overlay" class="overlay" hidden><div id="dialog" class="dialog glass"></div></section>
+  <section id="loading" class="loading"><div class="load-mark">✧</div><div class="kicker">OPENING THE RIFT</div><h2 id="loadText">Preparing the frontier</h2><div class="load-bar"><i id="loadFill"></i></div></section>
+  <div id="error" hidden></div>
+  <script src="world.js"></script>
+  <script src="characters.js"></script>
+  <script src="models.js"></script>
+  <script src="world-assets.js"></script>
+  <script src="architecture.js"></script>
+  <script src="art.js"></script>
+  <script src="adventure.js"></script>
+  <script src="simulation.js"></script>
+  <script src="renderer.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
